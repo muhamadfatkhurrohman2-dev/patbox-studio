@@ -76,7 +76,7 @@ button,select,#page .card,.chip{transition:transform .28s cubic-bezier(.34,1.8,.
 .card,dialog{border-radius:32px}#pre{flex-wrap:nowrap;overflow-x:auto;padding:6px 0}#pre button{min-width:56px;height:56px;font-size:1.5rem;border-radius:18px}#pre [aria-pressed=true]{outline:4px solid var(--pink)}
 #savebar{position:fixed;left:0;bottom:0;width:100%;z-index:20;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--card);border-top:4px solid #2e9e5b;box-shadow:0 -8px 24px #0002;font-weight:700}
 #savebar.dirty{border-color:#f59e0b}#savebar.dirty button{background:#f59e0b;border-color:#f59e0b;color:#17162b}body.admin{padding-bottom:80px}body.admin aside{padding-bottom:90px}@media(min-width:900px){#savebar{width:340px}}
-.beauty label{display:block;margin:6px 0}.beauty input{width:80%;vertical-align:middle}.beauty output{margin-left:8px}
+.beauty label{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t o" "r r";gap:2px 12px;margin:10px 0}.beauty span{grid-area:t;white-space:nowrap}.beauty output{grid-area:o;text-align:right;min-width:4ch;font-variant-numeric:tabular-nums}.beauty label input{grid-area:r;width:100%;min-height:32px;padding:0;border:0}
 </style></head><body>
 <aside id="panel" hidden></aside>
 <header id="bar"><a class="brand" href="#hero"><span id="mark"></span><b id="nav"></b></a><nav id="links"></nav><select id="theme" aria-label="Tema"></select><button class="cta" data-start></button></header>
@@ -113,7 +113,7 @@ const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.ap
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const feature=(icon,title,description)=>({icon,title,description,enabled:true});
 const DEF={schemaVersion:2,
-brand:{name:'CekrekManis',title:'CekrekManis — Coquette Studio',logo:'',badge:'virtual patbox studio',footer:'© 2026 CekrekManis. Fotomu tetap di perangkatmu.'},
+brand:{name:'CekrekManis',title:'CekrekManis — Coquette Studio',logo:'',badge:'virtual photobox studio',footer:'© 2026 CekrekManis. Fotomu tetap di perangkatmu.'},
 hero:{headline:'jepret bareng, jadi strip manis dalam sekejap.',highlight:'strip manis',subtitle:'Bergaya, hias, lalu simpan. Langsung di browser.',cta:'Mulai Foto 🎀',image:''},
 features:[['⏱️','Timer Otomatis','Hitung mundur di tiap foto.'],['🖼️','1 sampai 8 Foto','Pilih jumlah dan layout sesukamu.'],['🎨','18 Tema, 26 Bingkai','Ganti suasana sekali ketuk.'],['🎬','Live Photo & Video','Momen bergerak, siap dibagikan.'],['✨','Stiker & Teks','Geser, putar, dan perbesar bebas.'],['🔒','Privat & Gratis','Foto tidak diunggah.']].map(([icon,title,description])=>({icon,title,description,image:'',enabled:true})),
 stats:[{value:'18',label:'layout'},{value:'20',label:'filter'},{value:'26',label:'bingkai'}],
@@ -163,8 +163,8 @@ x.fill();x.restore()}
 function warna(src,name){if(!FILTERS[name]||name==='Normal / Original')return src;src.memo??={};if(src.memo[name])return src.memo[name];
 const[b,ct,sat,sep,gray,warm]=FILTERS[name],c=el('canvas',{width:src.width,height:src.height}),x=c.getContext('2d');x.drawImage(src,0,0);
 const im=x.getImageData(0,0,c.width,c.height),d=im.data;
-for(let i=0;i<d.length;i+=4){const l=.3*d[i]+.59*d[i+1]+.11*d[i+2];
-[1.07,.9,.7].forEach((tone,k)=>{let v=l+(d[i+k]-l)*sat;v+=(l*tone-v)*sep;v+=(l-v)*gray;d[i+k]=(v*b-128)*ct+128+(1-k)*warm})}
+for(let i=0;i<d.length;i+=4){const l=.3*d[i]+.59*d[i+1]+.11*d[i+2],hangat=warm<0&&d[i]>d[i+1]+8&&d[i+1]>d[i+2]?warm*.3:warm;
+[1.07,.9,.7].forEach((tone,k)=>{let v=l+(d[i+k]-l)*sat;v+=(l*tone-v)*sep;v+=(l-v)*gray;d[i+k]=(v*b-128)*ct+128+(1-k)*hangat})}
 x.putImageData(im,0,0);over(x,c.width,c.height,FILTERS[name][6]);return src.memo[name]=c}
 
 const G=(W,H,c,r,m,b)=>{const g=m*.6,w=(W-2*m-(c-1)*g)/c,h=(H-m-b-(r-1)*g)/r;return{size:[W,H],s:Array.from({length:c*r},(_,i)=>[m+i%c*(w+g),m+(i/c|0)*(h+g),w,h])}};
@@ -190,7 +190,7 @@ function mask(k,a,b,w,h,rad){const p=new Path2D();if(k==='circle')p.ellipse(a+w/
 else if(k==='heart'){const c=a+w/2;p.moveTo(c,b+h);p.bezierCurveTo(a-w*.25,b+h*.45,a+w*.15,b-h*.2,c,b+h*.2);p.bezierCurveTo(a+w*.85,b-h*.2,a+w*1.25,b+h*.45,c,b+h)}
 else if(k==='cloud'){const q=Math.min(w,h)*.09;p.rect(a+q,b+q,w-2*q,h-2*q);for(let i=0;i<=6;i++){const u=a+q+(w-2*q)*i/6,v=b+q+(h-2*q)*i/6;for(const[c,d]of[[u,b+q],[u,b+h-q],[a+q,v],[a+w-q,v]]){p.moveTo(c+q,d);p.arc(c,d,q,0,7)}}}
 else p.roundRect?p.roundRect(a,b,w,h,rad):p.rect(a,b,w,h);return p}
-function over(x,w,h,k){if(!k)return;if(k[0]==='#')box0(x,k,0,0,w,h);
+function over(x,w,h,k){if(!k)return;if(k[0]==='#'){if(!/^#fff/i.test(k))box0(x,k,0,0,w,h)}
 else if(k==='vignette'){const g=x.createRadialGradient(w/2,h/2,h*.3,w/2,h/2,w*.65);g.addColorStop(0,'#0000');g.addColorStop(1,'#000a');box0(x,g,0,0,w,h)}
 else if(k==='grain')for(let i=0;i<w*h/120;i++)box0(x,i%2?'#fff3':'#0003',R(i)*w,R(i+.5)*h,2,2);
 else if(k==='vhs'){x.globalAlpha=.3;x.drawImage(x.canvas,w*.008,0);x.globalAlpha=1;for(let q=0;q<h;q+=5)box0(x,'#0004',0,q,w,2)}
@@ -237,7 +237,7 @@ $('steps').replaceChildren(...cfg.steps.map((v,n)=>el('article',{className:'card
 $('themes').replaceChildren(...COVERS.filter(v=>!cfg.off?.includes(v.name)).map(v=>el('button',{className:'theme',style:`background:linear-gradient(135deg,${v.c[0]},${v.c[1]},${v.c[2]})`,onclick(){st.cover=v.id;start()}},el('span',{textContent:v.name,style:`background:${v.c[0]};color:${v.c[3]}`}))));
 $('faq').replaceChildren(...cfg.faq.map(v=>el('details',{className:'card',open:!!onEdit},el('summary',{},tag('b',v,'q')),tag('p',v,'a'))));
 $('marquee').firstChild.textContent=(COVERS.map(v=>v.name).join('   ✦   ')+'   ✦   ').repeat(2);
-$('art').replaceChildren(...(cfg.hero.image?[pic(cfg.hero.image)]:[['cloud-rainbow','Solid Color Classic'],['y2k-cyber-pop','Confetti & Stars'],['cottagecore-floral','Floral / Botanical']].map(([cover,frame])=>{const c=el('canvas');compose(c,sample,{cover,frame,layout:'4-Cut Strip (1×4)',filter:'Normal / Original',stickers:[]});return c})))}
+for(const c of sample)c.demo=true;$('art').replaceChildren(...(cfg.hero.image?[pic(cfg.hero.image)]:[['cloud-rainbow','Solid Color Classic'],['y2k-cyber-pop','Confetti & Stars'],['cottagecore-floral','Floral / Botanical']].map(([cover,frame])=>{const c=el('canvas');compose(c,sample,{cover,frame,layout:'4-Cut Strip (1×4)',filter:'Normal / Original',stickers:[]});return c})))}
 const muat=(src,cors)=>new Promise(ok=>{const m=new Image();if(cors)m.crossOrigin='anonymous';m.onload=()=>ok(m);m.onerror=()=>ok(null);m.src=src});
 const shrink=async(f,max)=>{if(!f)return null;const link=typeof f==='string',m=await muat(link?f:URL.createObjectURL(f),link);if(!m)return null;const w=m.naturalWidth||512,h=m.naturalHeight||512,k=Math.min(1,max/Math.max(w,h)),c=el('canvas',{width:w*k,height:h*k});c.getContext('2d').drawImage(m,0,0,c.width,c.height);try{return c.toDataURL('image/webp',.95)}catch{return null}};
 const setIkon=()=>{const h=cfg.brand.logo||'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="${cfg.colors.pink}"/><text x="32" y="45" font-size="36" font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#fff">${cfg.brand.name.slice(0,1).replace(/[<&]/,'')}</text></svg>`);for(const id of['fav','touch'])$(id).href=h;document.title=cfg.brand.title||cfg.brand.name};
@@ -476,43 +476,51 @@ const FONTS=['Fredoka','Space Grotesk','Plus Jakarta Sans','DM Serif Display','P
 const PFRAMES=[{name:'Gemoy Polkadot',pattern:'polkadot',colors:['#FFE3EC','#FFD0E0','#FFFFFF']},{name:'Matcha Gingham',pattern:'gingham',colors:['#F4F8EC','#E4EFD2','#5C8A3A55']},{name:'Renda Susu',pattern:'lace',colors:['#F7B8CF','#F59AB9','#FFFFFF']},{name:'Langit Bintang',pattern:'bintang',colors:['#1E1B4B','#3B2F80','#FFE066'],ink:'#FFE066'},{name:'Pixel Y2K',pattern:'pixel',colors:['#FF9BE8','#9BE8FF','#FFFFFF99'],ink:'#2E1065'}];const PAT={polkadot:(a,c)=>tiles(a,70,(p,q)=>ball(a.x,c,p+35,q+35,13)),gingham:(a,c)=>{for(let p=0;p<a.W;p+=60)box0(a.x,c,p,0,30,a.H);for(let q=0;q<a.H;q+=60)box0(a.x,c,0,q,a.W,30)},lace:(a,c)=>edge(a,a.m*.7,(p,q)=>ball(a.x,c,p,q,a.m*.5)),
 bintang:(a,c)=>{for(let i=0;i<140;i++){a.x.fillStyle=c;glyph(a.x,'★',R(i)*a.W,R(i+.5)*a.H,18+R(i+.8)*34)}},pixel:(a,c)=>tiles(a,26,(p,q,i,j)=>R(i*31+j*7)<.3&&box0(a.x,c,p,q,26,26))};
 // Beauty Mode: satu fungsi untuk live preview dan hasil unduhan
-const IOS={'iPhone Clean Natural':[1.06,1.02,1.02,0,0,-5,40,40,30,30],'iPhone Vivid Crisp':[1.07,1.12,1.18,0,0,0,30,30,20,55],'iPhone Soft Glow':[1.08,.95,1,0,0,3,55,50,80,20],'iPhone Porcelain Smooth':[1.07,.98,.98,0,0,-4,90,90,55,30],'iPhone Studio Portrait':[1.05,1.06,1.03,0,0,0,60,65,40,65]};
+const IOS={'iPhone Clean Natural':[1.04,1.02,1.02,0,0,-4,30,25,35,40],'iPhone Vivid Crisp':[1.04,1.1,1.16,0,0,0,25,25,30,60],'iPhone Soft Glow':[1.04,.97,1,0,0,3,45,30,60,30],'iPhone Porcelain Smooth':[1.03,.99,.99,0,0,-3,65,55,40,35],'iPhone Studio Portrait':[1.03,1.05,1.02,0,0,0,45,40,40,60]};
 const IOSF=Object.fromEntries(Object.entries(IOS).map(([k,v])=>[k,v.slice(0,6)]));Object.assign(FILTERS,IOSF);
-const BP=JSON.parse(localStorage.getItem('beauty')||'[0,0,0,0]');let before=false,fm,fmLoad,tunda;
+const BP=JSON.parse(localStorage.getItem('beauty2')||'[30,25,35,40]');let before=false,fm,fmLoad,tunda;
 function siapkan(){if(fm||fmLoad||!BP.some(v=>v))return;fmLoad=(async()=>{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(V+'/vision_bundle.mjs');
 fm=await m.FaceLandmarker.createFromOptions(await m.FilesetResolver.forVisionTasks(V+'/wasm'),{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'IMAGE',numFaces:4});if(editor.open)draw()})().catch(()=>{fmLoad=null})}
 const wajah=src=>{if(src.ref)return wajah(src.ref);if(!fm)return src.face;return src.face??=fm.detect(src).faceLandmarks};
-function filtered(src,name,own){if(before)return src;const P=own??BP,k=[name,P,!!fm].join();if(src.last?.k===k)return src.last.c;let c=src;
+function filtered(src,name,own){if(before)return src;const P=src.demo?[0,0,0,0]:own??BP,k=[name,P,!!fm].join();if(src.last?.k===k)return src.last.c;let c=src;
 if(P.some(v=>v)){c=el('canvas',{width:src.width,height:src.height});const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0);beauty(x,P,wajah(src))}c=warna(c,name);src.last={k,c};return c}
 function blur(a,w,h,q){const t=new Float32Array(a.length),o=new Float32Array(a.length),lari=(i,n,step,from,to)=>{let sum=0;const at=j=>from[i+Math.max(0,Math.min(n-1,j))*step];for(let j=-q;j<=q;j++)sum+=at(j);for(let j=0;j<n;j++){to[i+j*step]=sum/(2*q+1);sum+=at(j+q+1)-at(j-q)}};
 for(let y=0;y<h;y++)lari(y*w,w,1,a,t);for(let x=0;x<w;x++)lari(x,h,w,t,o);return o}
 const pts=t=>t.split(' ').map(Number),OVAL=pts('10 338 297 332 284 251 389 356 454 323 361 288 397 365 379 378 400 377 152 148 176 149 150 136 172 58 132 93 234 127 162 21 54 103 67 109'),
 LIFT=['92 165 167 164 393 391 322 410 409 270 269 267 0 37 39 40 185','61 146 91 181 84 17 314 405 321 375 291 397 365 379 378 400 377 152 148 176 149 150 136 172','33 145 133 243 112 22 24 110','362 374 263 359 339 253 252 463'].map(pts),
 JAGA=['33 246 161 160 159 158 157 173 133 155 154 153 145 144 163 7','362 398 384 385 386 387 388 466 263 249 390 373 374 380 381 382','70 63 105 66 107 55 65 52 53 46','300 293 334 296 336 285 295 282 283 276','61 185 40 39 37 0 267 269 270 409 291 375 321 405 314 17 84 181 91 146'].map(pts);
-function beauty(x,P,faces){const[sm,bl,gl,sh]=P.map(v=>v/100),W=x.canvas.width,H=x.canvas.height,w=240,h=Math.round(w*H/W),n=w*h,kecil=()=>el('canvas',{width:w,height:h}).getContext('2d',{willReadFrequently:true});
-const t=kecil();t.drawImage(x.canvas,0,0,w,h);const d=t.getImageData(0,0,w,h).data,Y=new Float32Array(n),Cr=new Float32Array(n),kulit=new Float32Array(n);
-for(let i=0;i<n;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2],y=.299*R+.587*G+.114*B;Y[i]=y;Cr[i]=R-y;kulit[i]=y>45&&R-y>7&&R-y<75&&B-y<2?1:0}
-const m=blur(Y,w,h,3),mm=blur(Y.map(v=>v*v),w,h,3),eps=(8+sm*24)**2,a=m.map((v,i)=>{const s=Math.max(0,mm[i]-v*v);return s/(s+eps)}),A=blur(a,w,h,2),B=blur(m.map((v,i)=>(1-a[i])*v),w,h,2),L=blur(Y,w,h,9),R9=blur(Cr,w,h,9);
-const mk=kecil();mk.fillStyle='#000';mk.fillRect(0,0,w,h);
-if(faces?.length)for(const f of faces){const poli=(l,c)=>{mk.fillStyle=c;mk.beginPath();for(const i of l)mk.lineTo(f[i].x*w,f[i].y*h);mk.fill()};poli(OVAL,'#f00');mk.globalCompositeOperation='lighter';LIFT.forEach(l=>poli(l,'#0f0'));mk.globalCompositeOperation='source-over';JAGA.forEach(l=>poli(l,'#000'))}
-const M=mk.getImageData(0,0,w,h).data,halus=blur(kulit,w,h,2),peta=f=>{const s=kecil(),im=s.createImageData(w,h);for(let i=0;i<n;i++){im.data.set(f(i),i*4)}s.putImageData(im,0,0);const g=el('canvas',{width:W,height:H}).getContext('2d',{willReadFrequently:true});g.drawImage(s.canvas,0,0,W,H);return g.getImageData(0,0,W,H).data};
-const p1=peta(i=>[A[i]*255,B[i],faces?.length?M[i*4]:halus[i]*255,255]),p2=peta(i=>[L[i],R9[i]+128,M[i*4+1],255]),im=x.getImageData(0,0,W,H),o=im.data,asli=o.slice(),row=W*4;const jepit=v=>v<0?0:v>1?1:v;
-for(let i=0;i<o.length;i+=4){const r=asli[i],g=asli[i+1],b=asli[i+2],y=.299*r+.587*g+.114*b,
-// jaga alis dan bibir; tanpa deteksi wajah hanya piksel berwarna kulit yang diproses
-k=p1[i+2]/255*jepit((100+p2[i+2]/255*20-(p2[i]-y))/40)*jepit((.52-(r-g)/(r+1))/.07)*(faces?.length?1:jepit((r-y-3)/10));let v=y+(p1[i]/255*y+p1[i+1]-y)*sm*k,cr=r-y;
-const gelap=p2[i]-v;if(gelap>0)v+=Math.min(gelap,70)*bl*k*(.6+.4*p2[i+2]/255);const merah=cr-(p2[i+1]-128);if(merah>0)cr-=merah*bl*k*.8;
-v+=gl*(22*k+10)*v*(255-v)/16256;const tepi=g-((asli[i-4+1]??g)+(asli[i+5]??g)+(asli[i-row+1]??g)+(asli[i+row+1]??g))/4;v+=tepi*sh*2.2*(1-k*.85);
-const nr=v+cr,nb=v+b-y;o[i]=nr;o[i+2]=nb;o[i+1]=(v-.299*nr-.114*nb)/.587}
+const ramp=(v,a,b)=>v<=a?0:v>=b?1:(v-a)/(b-a);
+// Mask warna kulit YCbCr: rambut, baju, dan latar tidak ikut diproses
+function kulitYCC(R,G,B){const y=.299*R+.587*G+.114*B,cb=128-.1687*R-.3313*G+.5*B,cr=128+.5*R-.4187*G-.0813*B;return ramp(y,35,70)*ramp(cr,132,140)*ramp(-cr,-175,-165)*ramp(cb,74,82)*ramp(-cb,-132,-124)}
+// Urutan: mask -> blemish & tone -> skin smooth -> crisp detail -> luminance (filter warna sesudahnya)
+function beauty(x,P,faces){const[sm,bl,lu,sh]=P.map(v=>v/100),W=x.canvas.width,H=x.canvas.height,w=240,h=Math.round(w*H/W),n=w*h,kecil=()=>el('canvas',{width:w,height:h}).getContext('2d',{willReadFrequently:true});
+const t=kecil();t.drawImage(x.canvas,0,0,w,h);const d=t.getImageData(0,0,w,h).data,mk=kecil(),ada=faces?.length;mk.fillStyle='#000';mk.fillRect(0,0,w,h);
+if(ada)for(const f of faces){const poli=(l,c)=>{mk.fillStyle=c;mk.beginPath();for(const i of l)mk.lineTo(f[i].x*w,f[i].y*h);mk.fill()};poli(OVAL,'#f00');mk.globalCompositeOperation='lighter';LIFT.forEach(l=>poli(l,'#0f0'));mk.globalCompositeOperation='source-over';JAGA.forEach(l=>poli(l,'#00f'))}
+const M=mk.getImageData(0,0,w,h).data,Y=new Float32Array(n),bobot=new Float32Array(n),Yw=new Float32Array(n),Cw=new Float32Array(n);
+for(let i=0;i<n;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2],y=.299*R+.587*G+.114*B,k=Math.max(kulitYCC(R,G,B),M[i*4+1]/255)*(1-M[i*4+2]/255);Y[i]=y;bobot[i]=k;Yw[i]=y*k;Cw[i]=(R-y)*k}
+// rata-rata hanya dari piksel kulit, supaya tidak ada halo dari latar
+// blur ganda agar halus membulat; noda gelap tidak ikut dihitung dalam rata-rata kulit
+const kabur=(z,q)=>blur(blur(z,w,h,q),w,h,q),a2=kabur(bobot,6),L=kabur(Yw,6),C=kabur(Cw,6),b1=bobot.map((k,i)=>a2[i]>.02&&L[i]/a2[i]-Y[i]>18?k*.1:k),a=kabur(b1,2),m=kabur(Y.map((y,i)=>y*b1[i]),2);
+const peta=f=>{const s=kecil(),im=s.createImageData(w,h);for(let i=0;i<n;i++)im.data.set(f(i),i*4);s.putImageData(im,0,0);const g=el('canvas',{width:W,height:H}).getContext('2d',{willReadFrequently:true});g.drawImage(s.canvas,0,0,W,H);return g.getImageData(0,0,W,H).data};
+const p1=peta(i=>[a[i]>.02?m[i]/a[i]:Y[i],a2[i]>.02?L[i]/a2[i]:Y[i],(a2[i]>.02?C[i]/a2[i]:0)+128,255]),p2=peta(i=>[M[i*4],M[i*4+1],M[i*4+2],255]),im=x.getImageData(0,0,W,H),o=im.data,asli=o.slice(),step=Math.max(1,Math.round(W/640)),dx=4*step,dy=4*W*step,batas=10+sm*26;
+for(let i=0;i<o.length;i+=4){const R=asli[i],G=asli[i+1],B=asli[i+2],y=.299*R+.587*G+.114*B;let v=y,cr=R-y;const cb=B-y;
+const kulit=Math.max(kulitYCC(R,G,B),p2[i+1]/255*.8)*(1-p2[i+2]/255)*(ada?.6+.4*p2[i]/255:1);
+const gelap=p1[i+1]-y;if(gelap>0)v+=Math.min(gelap,55)*bl*kulit*ramp(-gelap,-100-p2[i+1]*.15,-65-p2[i+1]*.1);
+const merah=cr-(p1[i+2]-128);if(merah>0)cr-=merah*bl*kulit*.6;
+const beda=p1[i]-v,z=beda/batas;if(z<1&&z>-1)v+=beda*sm*.9*kulit*(1-z*z);
+const e=G-((asli[i-dx+1]??G)+(asli[i+dx+1]??G)+(asli[i-dy+1]??G)+(asli[i+dy+1]??G))/4,kuat=Math.abs(e)-7;if(kuat>0)v+=Math.sign(e)*Math.min(kuat,40)*sh*1.3*(1-kulit*.8);
+const q=ramp(v,0,255);v=255*(q+lu*.3*q*(1-q));cr*=1+lu*.05;
+const nr=v+cr,nb=v+cb;o[i]=nr;o[i+2]=nb;o[i+1]=(v-.299*nr-.114*nb)/.587}
 x.putImageData(im,0,0)}
-const NB=['Kehalusan Kulit','Hapus Noda, Kumis & Bayangan','Cerah & Clean Glow','Ketajaman Mata & Detail'];
+const NB=['Skin Smooth','Blemish & Tone','Luminance','Crisp Detail'],CHIP={Natural:[30,25,35,40],Studio:[45,40,40,60],Glow:[50,30,65,30]};
 const target=()=>editor.open?$('bt').value:'';
 function sinkron(){const t=target(),V=(t!==''&&shots[t]?.b)||BP;document.querySelectorAll('.beauty input').forEach(n=>{n.value=V[n.dataset.i];n.nextSibling.textContent=n.value+'%'})}
-function terapkan(){localStorage.setItem('beauty',JSON.stringify(BP));sinkron();siapkan();if(editor.open){clearTimeout(tunda);tunda=setTimeout(draw,120)}}
+function terapkan(){localStorage.setItem('beauty2',JSON.stringify(BP));sinkron();siapkan();if(editor.open){clearTimeout(tunda);tunda=setTimeout(draw,120)}}
 function ubah(i,v){const t=target();if(t!=='')(shots[t].b??=[...BP])[i]=v;else{BP[i]=v;for(const p of shots)if(p)delete p.b}terapkan()}
 function pilih(name){if(!IOS[name])return;BP.splice(0,4,...IOS[name].slice(6));for(const p of shots)if(p)delete p.b;terapkan()}
-for(const host of[$('bc'),$('be')]){const tahan=el('button',{textContent:'Tahan: Before'}),set=v=>{before=v;if(editor.open)draw()};tahan.onpointerdown=()=>set(true);tahan.onpointerup=tahan.onpointerleave=tahan.onpointercancel=()=>set(false);tahan.onkeydown=e=>{if(e.key==='Enter')set(true)};tahan.onkeyup=()=>set(false);
-host.append(el('summary',{textContent:'✨ Beauty'}),...(host.id==='be'?[el('select',{id:'bt',onchange:sinkron})]:[]),...NB.map((t,i)=>{const n=el('input',{type:'range',min:0,max:100,oninput:()=>ubah(i,+n.value)});n.dataset.i=i;return el('label',{},t,n,el('output'))}),
-el('button',{textContent:'Reset Beauty',onclick:()=>{BP.fill(0);for(const p of shots)if(p)delete p.b;terapkan()}}),tahan)}
+for(const host of[$('bc'),$('be')]){const tahan=el('button',{textContent:'Before',title:'Tahan untuk melihat asli'}),set=v=>{before=v;if(editor.open)draw()};tahan.onpointerdown=()=>set(true);tahan.onpointerup=tahan.onpointerleave=tahan.onpointercancel=()=>set(false);tahan.onkeydown=e=>{if(e.key==='Enter')set(true)};tahan.onkeyup=()=>set(false);
+host.append(el('summary',{textContent:'✨ Beauty'}),...(host.id==='be'?[el('select',{id:'bt',onchange:sinkron})]:[]),el('div',{className:'row'},...Object.entries(CHIP).map(([t,v])=>el('button',{textContent:t,onclick:()=>v.forEach((a,i)=>ubah(i,a))}))),...NB.map((t,i)=>{const n=el('input',{type:'range',min:0,max:100,oninput:()=>ubah(i,+n.value)});n.dataset.i=i;return el('label',{},el('span',{textContent:t}),n,el('output'))}),
+el('button',{textContent:'Reset',onclick:()=>CHIP.Natural.forEach((v,i)=>ubah(i,v))}),tahan)}
 function isiTarget(){const v=$('bt').value;$('bt').replaceChildren(el('option',{value:'',textContent:'Semua foto'}),...shots.map((_,i)=>el('option',{value:i,textContent:'Foto '+(i+1)})));$('bt').value=v<shots.length?v:'';sinkron()}
 sinkron();
 const ORI={covers:[...COVERS],filters:{...FILTERS},layouts:{...TEMPLATES},themes:{...THEMES},frames:null,deco:[...EMOJI]},custom={};
