@@ -76,6 +76,7 @@ button,select,#page .card,.chip{transition:transform .28s cubic-bezier(.34,1.8,.
 .card,dialog{border-radius:32px}#pre{flex-wrap:nowrap;overflow-x:auto;padding:6px 0}#pre button{min-width:56px;height:56px;font-size:1.5rem;border-radius:18px}#pre [aria-pressed=true]{outline:4px solid var(--pink)}
 #savebar{position:fixed;left:0;bottom:0;width:100%;z-index:20;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--card);border-top:4px solid #2e9e5b;box-shadow:0 -8px 24px #0002;font-weight:700}
 #savebar.dirty{border-color:#f59e0b}#savebar.dirty button{background:#f59e0b;border-color:#f59e0b;color:#17162b}body.admin{padding-bottom:80px}body.admin aside{padding-bottom:90px}@media(min-width:900px){#savebar{width:340px}}
+.beauty label{display:block;margin:6px 0}.beauty input{width:80%;vertical-align:middle}.beauty output{margin-left:8px}
 </style></head><body>
 <aside id="panel" hidden></aside>
 <header id="bar"><a class="brand" href="#hero"><span id="mark"></span><b id="nav"></b></a><nav id="links"></nav><select id="theme" aria-label="Tema"></select><button class="cta" data-start></button></header>
@@ -87,13 +88,13 @@ button,select,#page .card,.chip{transition:transform .28s cubic-bezier(.34,1.8,.
 <dialog id="studio"><div class="row"><b id="logo"></b><span id="badgeShot"></span></div><p data-t="privacy"></p>
 <div id="stage" tabindex="-1" autofocus><video id="video" autoplay muted playsinline></video><canvas id="fxv" hidden></canvas><div id="count"></div></div>
 <p id="msg" aria-live="polite"></p><div id="thumbs" class="row"></div>
-<div class="row" id="pre" aria-label="Pilih cover"></div><div class="row"><select id="lf" aria-label="Filter kamera"></select><select id="num" aria-label="Jumlah foto"><option value="1">1x</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option></select><select id="facing" aria-label="Kamera"><option value="user">Kamera depan</option><option value="environment">Kamera belakang</option></select><select id="timer" aria-label="Timer"><option value="">Pengatur waktu bawaan</option><option value="3">3 detik</option><option value="5">5 detik</option><option value="10">10 detik</option></select>
+<details id="bc" class="beauty"></details><div class="row" id="pre" aria-label="Pilih cover"></div><div class="row"><select id="lf" aria-label="Filter kamera"></select><select id="num" aria-label="Jumlah foto"><option value="1">1x</option><option value="2">2x</option><option value="3">3x</option><option value="4">4x</option><option value="5">5x</option><option value="6">6x</option><option value="7">7x</option><option value="8">8x</option></select><select id="facing" aria-label="Kamera"><option value="user">Kamera depan</option><option value="environment">Kamera belakang</option></select><select id="timer" aria-label="Timer"><option value="">Pengatur waktu bawaan</option><option value="3">3 detik</option><option value="5">5 detik</option><option value="10">10 detik</option></select>
 <button id="mirror" aria-pressed="true">Balik horizontal</button><button id="lamp" aria-pressed="false">Pencahayaan</button><select id="fx" aria-label="Lensa"></select><input type="range" id="fxk" min="0" max="100" value="50" aria-label="Intensitas lensa"><button id="fxr">Atur ulang lensa</button>
 <select id="gap" aria-label="Jeda antar foto"><option value="2">Tunda 2 dtk</option><option value="0">Tanpa penundaan</option><option value="5">Tunda 5 dtk</option><option value="10">Tunda 10 dtk</option></select><button id="pause">Jeda</button><button id="skip">Lewati</button><button id="sfx" aria-pressed="true">Efek suara</button><button onclick="gallery.click()">Galeri</button><input type="file" id="gallery" accept="image/*" multiple hidden>
 <button class="cta" id="shutter">Ambil foto</button><button id="next" class="cta" hidden>Hias strip</button><button onclick="studio.close()">Tutup</button></div></dialog>
 
 <dialog id="review"><h2 data-t="review"></h2><div class="grid2" id="cards"></div><div class="row"><button id="reset" data-t="retakeAll"></button><button class="cta" id="deco" data-t="decorate"></button></div></dialog>
-<dialog id="editor"><div class="cols"><div><label><input type="checkbox" id="live" checked> Live Photo ✨</label><canvas id="out"></canvas></div><div><div class="row"><button id="acak" class="cta">🎲 Acak Estetik</button><label>Sudut <input type="range" id="rad" min="0" max="120" value="28"></label><label><input type="checkbox" id="shadow" checked> Bayangan</label></div><div class="row" id="tabs"></div><div class="row" id="layouts"></div><div class="row" id="swap"></div>
+<dialog id="editor"><div class="cols"><div><label><input type="checkbox" id="live" checked> Live Photo ✨</label><canvas id="out"></canvas></div><div><div class="row"><button id="acak" class="cta">🎲 Acak Estetik</button><label>Sudut <input type="range" id="rad" min="0" max="120" value="28"></label><label><input type="checkbox" id="shadow" checked> Bayangan</label></div><details id="be" class="beauty" open></details><div class="row" id="tabs"></div><div class="row" id="layouts"></div><div class="row" id="swap"></div>
 <div class="row"><button onclick="overlay.click()">Bingkai PNG sendiri</button><input type="file" id="overlay" accept="image/png" hidden>
 <input id="caption" maxlength="30" placeholder="Tulis teks (maks 30)"><label><input type="checkbox" id="date" checked> Tanggal</label><input id="dateText" aria-label="Isi tanggal"><label><input type="checkbox" id="hias" checked> Hiasan bingkai</label></div>
 <b>Stiker gambar</b><div class="row" id="pics"></div><b>Emoji</b><div class="row" id="stickers"></div>
@@ -159,7 +160,7 @@ else{x.moveTo(0,0);x.lineTo(-50,-30);x.lineTo(-50,30);x.lineTo(0,0);x.lineTo(50,
 x.fill();x.restore()}
 
 // Filter lewat ImageData agar jalan di Safari iPhone
-function filtered(src,name){if(!FILTERS[name]||name==='Normal / Original')return src;src.memo??={};if(src.memo[name])return src.memo[name];
+function warna(src,name){if(!FILTERS[name]||name==='Normal / Original')return src;src.memo??={};if(src.memo[name])return src.memo[name];
 const[b,ct,sat,sep,gray,warm]=FILTERS[name],c=el('canvas',{width:src.width,height:src.height}),x=c.getContext('2d');x.drawImage(src,0,0);
 const im=x.getImageData(0,0,c.width,c.height),d=im.data;
 for(let i=0;i<d.length;i+=4){const l=.3*d[i]+.59*d[i+1]+.11*d[i+2];
@@ -203,7 +204,7 @@ else{x.font=fnt(a);x.textAlign='center';x.textBaseline='middle';x.fillStyle=a.co
 function compose(c,shots,o){const T=TEMPLATES[o.layout]??S4,[W,H]=T.size,C=COVERS.find(v=>v.id===o.cover)??COVERS[0],[bg,sub,acc,ink]=C.c,m=T.s[0][0];
 const S=o.scale||1;if(c.width!==W*S||c.height!==H*S){c.width=W*S;c.height=H*S}const x=c.getContext('2d'),a={x,W,H,m,bg,sub,acc,ink},F=BINGKAI[o.frame]??[];x.setTransform(S,0,0,S,0,0);box0(x,bg,0,0,W,H);F[0]?.(a);
 T.s.forEach(([px,py,w,h],i)=>{let p=shots[i];if(!p)return;const L=p.live;if(o.tick!=null&&L){const k=o.tick%(L.length*2-2);p=L[k<L.length?k:L.length*2-2-k]}
-p=filtered(p,o.filter);const q=Math.max(w/p.width,h/p.height);x.save();x.translate(px+w/2,py+h/2);if(T.mat){x.rotate(i%2?.03:-.03);box0(x,'#fff',-w/2-18,-h/2-18,w+36,h+56)}x.translate(-px-w/2,-py-h/2);
+p=filtered(p,o.filter,shots[i].b);const q=Math.max(w/p.width,h/p.height);x.save();x.translate(px+w/2,py+h/2);if(T.mat){x.rotate(i%2?.03:-.03);box0(x,'#fff',-w/2-18,-h/2-18,w+36,h+56)}x.translate(-px-w/2,-py-h/2);
 if(T.ears){x.fillStyle=acc;x.beginPath();for(const u of[px+w*.12,px+w*.68]){x.moveTo(u,py+4);x.lineTo(u+w*.1,py-m*.55);x.lineTo(u+w*.2,py+4)}x.fill()}
 const path=mask(T.shape,px,py,w,h,o.radius??28);if(o.shadow!==false){x.shadowColor='#0006';x.shadowBlur=26*S;x.shadowOffsetY=12*S;x.fillStyle='#fff';x.fill(path);x.shadowColor='transparent'}x.clip(path);x.drawImage(p,(p.width-w/q)/2,(p.height-h/q)/2,w/q,h/q,px,py,w,h);x.restore()});
 if(T.film)for(let q=20;q<H;q+=70)for(const p of[m*.25,W-m*.65])box0(x,ink,p,q,m*.4,36);
@@ -264,27 +265,29 @@ const FX={Standar:0,Cembung:(u,v,k,r)=>{const f=Math.min(r,1)**(k*.7);return[u*f
 function warp(c){const f=FX[$('fx').value],{width:w,height:h}=c;if(!f)return c;const x=c.getContext('2d'),k=$('fxk').value/100,key=[$('fx').value,k,w].join();let m=maps.get(key);
 if(!m){m=new Int32Array(w*h);const cl=(n,z)=>Math.max(0,Math.min(z-1,(n+1)/2*z|0));for(let y=0;y<h;y++)for(let i=0;i<w;i++){const u=i/w*2-1,v=y/h*2-1,[a,b]=f(u,v,k,Math.hypot(u,v));m[y*w+i]=cl(b,h)*w+cl(a,w)}if(maps.size>20)maps.clear();maps.set(key,m)}
 const d=x.getImageData(0,0,w,h),src=new Uint32Array(d.data.slice().buffer),out=new Uint32Array(d.data.buffer);for(let i=0;i<m.length;i++)out[i]=src[m[i]];x.putImageData(d,0,0);return c}
-function preview(){const c=$('fxv');c.hidden=!FX[$('fx').value]&&st.filter==='Normal / Original';if(c.hidden)return;const g=filtered(warp(grab(640)),st.filter);c.width=640;c.height=480;c.getContext('2d').drawImage(g,0,0)}
+let pw=640,pn=0,wj=null;
+function preview(){const c=$('fxv');c.hidden=!FX[$('fx').value]&&st.filter==='Normal / Original'&&!BP.some(v=>v);if(c.hidden)return;const t=performance.now(),g=warp(grab(pw));
+if(fm&&pn++%4===0)wj=fm.detect(g).faceLandmarks;g.face=wj;const o=filtered(g,st.filter);c.width=o.width;c.height=o.height;c.getContext('2d').drawImage(o,0,0);pw=performance.now()-t>45?400:640}
 $('fx').append(...Object.keys(FX).map(n=>el('option',{textContent:n})));$('fxr').onclick=()=>{$('fx').value='Standar';$('fxk').value=50};
 $('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Lanjutkan':'Jeda'};$('skip').onclick=()=>skip=true;
 $('sfx').onclick=()=>$('sfx').setAttribute('aria-pressed',$('sfx').getAttribute('aria-pressed')!=='true');
 function grab(W){const c=el('canvas',{width:W,height:W*.75}),x=c.getContext('2d'),vw=video.videoWidth,vh=video.videoHeight,w=Math.min(vw,vh*4/3),h=w*.75;
 if(video.classList.contains('mirror')){x.translate(W,0);x.scale(-1,1)}x.drawImage(video,(vw-w)/2,(vh-h)/2,w,h,0,0,W,W*.75);return c}
-function openReview(){studio.close();$('cards').replaceChildren(...shots.map((p,i)=>{const c=el('canvas',{width:540,height:405});c.getContext('2d').drawImage(p,0,0,540,405);
+function openReview(){studio.close();$('cards').replaceChildren(...shots.map((p,i)=>{const c=el('canvas',{width:540,height:405});c.getContext('2d').drawImage(filtered(p,st.filter,p.b),0,0,540,405);
 return el('div',{className:'card'},c,el('button',{textContent:cfg.text.retake,onclick(){$('review').close();shots[i]=null;resume()}}))}));$('review').showModal()}
 async function run(){if(busy||!stream||!video.videoWidth||slot()<0)return;busy=true;const id=session;video.classList.remove('blur');
 do{const i=slot();const D=String(cfg.text.slotTimers||'').split(',');say(`Foto ${i+1}/${shots.length}. Siap bergaya!`);skip=false;
 for(let s=+($('timer').value||D[i%D.length]||cfg.flags.countdown);s>0&&!skip;s--){while(paused){await sleep(200);if(id!==session)return}beep(520);$('count').textContent=s;await sleep(1000);if(id!==session)return}
 const still=warp(grab(1440)),live=[];beep();$('count').textContent='';$('stage').animate([{filter:'brightness(3)'},{filter:'none'}],300);
 for(let f=0;f<12;f++){live.push(warp(grab(shots.length>4?720:960)));await sleep(90);if(id!==session)return}
-still.live=live;shots[i]=still;
+still.live=live;for(const f of live)f.ref=still;shots[i]=still;
 thumbs();await sleep(500);if(id!==session)return
 const n=slot();if(n>=0&&!cfg.flags.perShot){skip=false;for(let g=+$('gap').value;g>0&&!skip;g--){say(`Slot ${n+1} dari ${shots.length} (${g})`);do{await sleep(1000);if(id!==session)return}while(paused)}}
 }while(slot()>=0);
 busy=false;video.classList.toggle('blur',cfg.flags.blur&&slot()>=0);hint();if(slot()<0)openReview()}
 let layout,timer,tick=0,overlay;
 function start(){counted=false;shots=Array(+$('num').value).fill(null);stickers=[];sel=null;$('dateText').value=today();overlay=null;$('overlay').value='';deco=null;fit();resume()}
-async function resume(){session++;paused=false;$('pause').textContent='Jeda';busy=false;since=0;armed=true;
+async function resume(){siapkan();session++;paused=false;$('pause').textContent='Jeda';busy=false;since=0;armed=true;
 audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();
 $('count').textContent='';video.classList.toggle('blur',cfg.flags.blur);studio.showModal();thumbs();openCam();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);
 }
@@ -297,10 +300,10 @@ const st={cover:'cloud-rainbow',layout:'4-Cut Strip (1×4)',filter:'Normal / Ori
 const fit=()=>{st.layout=Object.keys(TEMPLATES).find(k=>TEMPLATES[k].s.length===shots.length)};
 const draw=(still,scale)=>{compose($('out'),shots,{...st,scale:typeof scale==='number'?scale:1,tick:still===true||!$('live').checked?null:tick,text:$('caption').value,date:$('date').checked,stickers,overlay,dateText:$('dateText').value,hias:$('hias').checked,deco,cap,radius:+$('rad').value,shadow:$('shadow').checked});if(still!==true&&sel&&!$('mp4').disabled)outline()};
 const pill=(t,on,onclick,...k)=>{const b=el('button',{onclick},...k,t);b.setAttribute('aria-pressed',on);return b};
-function picker(){let first=null;const key={Cover:'cover',Layout:'layout',Filter:'filter',Bingkai:'frame'}[tab];
+function picker(){isiTarget();let first=null;const key={Cover:'cover',Layout:'layout',Filter:'filter',Bingkai:'frame'}[tab];
 $('tabs').replaceChildren(...['Cover','Layout','Filter','Bingkai'].map(t=>pill(t,t===tab,()=>{tab=t;picker()})));
 const list={Cover:COVERS.map(v=>[v.id,v.name,v.c]),Layout:Object.keys(TEMPLATES).filter(k=>TEMPLATES[k].s.length===shots.length).map(k=>[k,k]),Filter:Object.keys(FILTERS).map(k=>[k,k]),Bingkai:Object.keys(BINGKAI).map(k=>[k,k])}[tab].filter(v=>!cfg.off?.includes(v[1]));
-$('layouts').replaceChildren(...list.map(([v,name,cs])=>pill(name,st[key]===v,()=>{st[key]=v;picker();draw()},...(cs?[el('i',{style:`display:block;width:60px;height:12px;background:linear-gradient(90deg,${cs.join()})`})]:[]))));
+$('layouts').replaceChildren(...list.map(([v,name,cs])=>pill(name,st[key]===v,()=>{st[key]=v;if(key==='filter')pilih(v);picker();draw()},...(cs?[el('i',{style:`display:block;width:60px;height:12px;background:linear-gradient(90deg,${cs.join()})`})]:[]))));
 $('swap').replaceChildren(...shots.map((p,i)=>{const c=el('canvas',{width:80,height:60});c.getContext('2d').drawImage(p,0,0,80,60);
 c.onclick=()=>{if(first===null){first=i;c.style.outline='3px solid var(--pink)'}else{[shots[first],shots[i]]=[shots[i],shots[first]];picker();draw()}};return c}))}
 $('next').onclick=openReview;$('reset').onclick=()=>{$('review').close();start()};
@@ -472,17 +475,57 @@ btn('Reset default',()=>change(()=>cfg=structuredClone(DEF),true)),btn('Ganti PI
 const FONTS=['Fredoka','Space Grotesk','Plus Jakarta Sans','DM Serif Display','Playfair Display','Nunito','Pacifico','Bebas Neue','Caveat'];
 const PFRAMES=[{name:'Gemoy Polkadot',pattern:'polkadot',colors:['#FFE3EC','#FFD0E0','#FFFFFF']},{name:'Matcha Gingham',pattern:'gingham',colors:['#F4F8EC','#E4EFD2','#5C8A3A55']},{name:'Renda Susu',pattern:'lace',colors:['#F7B8CF','#F59AB9','#FFFFFF']},{name:'Langit Bintang',pattern:'bintang',colors:['#1E1B4B','#3B2F80','#FFE066'],ink:'#FFE066'},{name:'Pixel Y2K',pattern:'pixel',colors:['#FF9BE8','#9BE8FF','#FFFFFF99'],ink:'#2E1065'}];const PAT={polkadot:(a,c)=>tiles(a,70,(p,q)=>ball(a.x,c,p+35,q+35,13)),gingham:(a,c)=>{for(let p=0;p<a.W;p+=60)box0(a.x,c,p,0,30,a.H);for(let q=0;q<a.H;q+=60)box0(a.x,c,0,q,a.W,30)},lace:(a,c)=>edge(a,a.m*.7,(p,q)=>ball(a.x,c,p,q,a.m*.5)),
 bintang:(a,c)=>{for(let i=0;i<140;i++){a.x.fillStyle=c;glyph(a.x,'★',R(i)*a.W,R(i+.5)*a.H,18+R(i+.8)*34)}},pixel:(a,c)=>tiles(a,26,(p,q,i,j)=>R(i*31+j*7)<.3&&box0(a.x,c,p,q,26,26))};
+// Beauty Mode: satu fungsi untuk live preview dan hasil unduhan
+const IOS={'iPhone Clean Natural':[1.06,1.02,1.02,0,0,-5,40,40,30,30],'iPhone Vivid Crisp':[1.07,1.12,1.18,0,0,0,30,30,20,55],'iPhone Soft Glow':[1.08,.95,1,0,0,3,55,50,80,20],'iPhone Porcelain Smooth':[1.07,.98,.98,0,0,-4,90,90,55,30],'iPhone Studio Portrait':[1.05,1.06,1.03,0,0,0,60,65,40,65]};
+const IOSF=Object.fromEntries(Object.entries(IOS).map(([k,v])=>[k,v.slice(0,6)]));Object.assign(FILTERS,IOSF);
+const BP=JSON.parse(localStorage.getItem('beauty')||'[0,0,0,0]');let before=false,fm,fmLoad,tunda;
+function siapkan(){if(fm||fmLoad||!BP.some(v=>v))return;fmLoad=(async()=>{const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14',m=await import(V+'/vision_bundle.mjs');
+fm=await m.FaceLandmarker.createFromOptions(await m.FilesetResolver.forVisionTasks(V+'/wasm'),{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task'},runningMode:'IMAGE',numFaces:4});if(editor.open)draw()})().catch(()=>{fmLoad=null})}
+const wajah=src=>{if(src.ref)return wajah(src.ref);if(!fm)return src.face;return src.face??=fm.detect(src).faceLandmarks};
+function filtered(src,name,own){if(before)return src;const P=own??BP,k=[name,P,!!fm].join();if(src.last?.k===k)return src.last.c;let c=src;
+if(P.some(v=>v)){c=el('canvas',{width:src.width,height:src.height});const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0);beauty(x,P,wajah(src))}c=warna(c,name);src.last={k,c};return c}
+function blur(a,w,h,q){const t=new Float32Array(a.length),o=new Float32Array(a.length),lari=(i,n,step,from,to)=>{let sum=0;const at=j=>from[i+Math.max(0,Math.min(n-1,j))*step];for(let j=-q;j<=q;j++)sum+=at(j);for(let j=0;j<n;j++){to[i+j*step]=sum/(2*q+1);sum+=at(j+q+1)-at(j-q)}};
+for(let y=0;y<h;y++)lari(y*w,w,1,a,t);for(let x=0;x<w;x++)lari(x,h,w,t,o);return o}
+const pts=t=>t.split(' ').map(Number),OVAL=pts('10 338 297 332 284 251 389 356 454 323 361 288 397 365 379 378 400 377 152 148 176 149 150 136 172 58 132 93 234 127 162 21 54 103 67 109'),
+LIFT=['92 165 167 164 393 391 322 410 409 270 269 267 0 37 39 40 185','61 146 91 181 84 17 314 405 321 375 291 397 365 379 378 400 377 152 148 176 149 150 136 172','33 145 133 243 112 22 24 110','362 374 263 359 339 253 252 463'].map(pts),
+JAGA=['33 246 161 160 159 158 157 173 133 155 154 153 145 144 163 7','362 398 384 385 386 387 388 466 263 249 390 373 374 380 381 382','70 63 105 66 107 55 65 52 53 46','300 293 334 296 336 285 295 282 283 276','61 185 40 39 37 0 267 269 270 409 291 375 321 405 314 17 84 181 91 146'].map(pts);
+function beauty(x,P,faces){const[sm,bl,gl,sh]=P.map(v=>v/100),W=x.canvas.width,H=x.canvas.height,w=240,h=Math.round(w*H/W),n=w*h,kecil=()=>el('canvas',{width:w,height:h}).getContext('2d',{willReadFrequently:true});
+const t=kecil();t.drawImage(x.canvas,0,0,w,h);const d=t.getImageData(0,0,w,h).data,Y=new Float32Array(n),Cr=new Float32Array(n),kulit=new Float32Array(n);
+for(let i=0;i<n;i++){const R=d[i*4],G=d[i*4+1],B=d[i*4+2],y=.299*R+.587*G+.114*B;Y[i]=y;Cr[i]=R-y;kulit[i]=y>45&&R-y>7&&R-y<75&&B-y<2?1:0}
+const m=blur(Y,w,h,3),mm=blur(Y.map(v=>v*v),w,h,3),eps=(8+sm*24)**2,a=m.map((v,i)=>{const s=Math.max(0,mm[i]-v*v);return s/(s+eps)}),A=blur(a,w,h,2),B=blur(m.map((v,i)=>(1-a[i])*v),w,h,2),L=blur(Y,w,h,9),R9=blur(Cr,w,h,9);
+const mk=kecil();mk.fillStyle='#000';mk.fillRect(0,0,w,h);
+if(faces?.length)for(const f of faces){const poli=(l,c)=>{mk.fillStyle=c;mk.beginPath();for(const i of l)mk.lineTo(f[i].x*w,f[i].y*h);mk.fill()};poli(OVAL,'#f00');mk.globalCompositeOperation='lighter';LIFT.forEach(l=>poli(l,'#0f0'));mk.globalCompositeOperation='source-over';JAGA.forEach(l=>poli(l,'#000'))}
+const M=mk.getImageData(0,0,w,h).data,halus=blur(kulit,w,h,2),peta=f=>{const s=kecil(),im=s.createImageData(w,h);for(let i=0;i<n;i++){im.data.set(f(i),i*4)}s.putImageData(im,0,0);const g=el('canvas',{width:W,height:H}).getContext('2d',{willReadFrequently:true});g.drawImage(s.canvas,0,0,W,H);return g.getImageData(0,0,W,H).data};
+const p1=peta(i=>[A[i]*255,B[i],faces?.length?M[i*4]:halus[i]*255,255]),p2=peta(i=>[L[i],R9[i]+128,M[i*4+1],255]),im=x.getImageData(0,0,W,H),o=im.data,asli=o.slice(),row=W*4;const jepit=v=>v<0?0:v>1?1:v;
+for(let i=0;i<o.length;i+=4){const r=asli[i],g=asli[i+1],b=asli[i+2],y=.299*r+.587*g+.114*b,
+// jaga alis dan bibir; tanpa deteksi wajah hanya piksel berwarna kulit yang diproses
+k=p1[i+2]/255*jepit((100+p2[i+2]/255*20-(p2[i]-y))/40)*jepit((.52-(r-g)/(r+1))/.07)*(faces?.length?1:jepit((r-y-3)/10));let v=y+(p1[i]/255*y+p1[i+1]-y)*sm*k,cr=r-y;
+const gelap=p2[i]-v;if(gelap>0)v+=Math.min(gelap,70)*bl*k*(.6+.4*p2[i+2]/255);const merah=cr-(p2[i+1]-128);if(merah>0)cr-=merah*bl*k*.8;
+v+=gl*(22*k+10)*v*(255-v)/16256;const tepi=g-((asli[i-4+1]??g)+(asli[i+5]??g)+(asli[i-row+1]??g)+(asli[i+row+1]??g))/4;v+=tepi*sh*2.2*(1-k*.85);
+const nr=v+cr,nb=v+b-y;o[i]=nr;o[i+2]=nb;o[i+1]=(v-.299*nr-.114*nb)/.587}
+x.putImageData(im,0,0)}
+const NB=['Kehalusan Kulit','Hapus Noda, Kumis & Bayangan','Cerah & Clean Glow','Ketajaman Mata & Detail'];
+const target=()=>editor.open?$('bt').value:'';
+function sinkron(){const t=target(),V=(t!==''&&shots[t]?.b)||BP;document.querySelectorAll('.beauty input').forEach(n=>{n.value=V[n.dataset.i];n.nextSibling.textContent=n.value+'%'})}
+function terapkan(){localStorage.setItem('beauty',JSON.stringify(BP));sinkron();siapkan();if(editor.open){clearTimeout(tunda);tunda=setTimeout(draw,120)}}
+function ubah(i,v){const t=target();if(t!=='')(shots[t].b??=[...BP])[i]=v;else{BP[i]=v;for(const p of shots)if(p)delete p.b}terapkan()}
+function pilih(name){if(!IOS[name])return;BP.splice(0,4,...IOS[name].slice(6));for(const p of shots)if(p)delete p.b;terapkan()}
+for(const host of[$('bc'),$('be')]){const tahan=el('button',{textContent:'Tahan: Before'}),set=v=>{before=v;if(editor.open)draw()};tahan.onpointerdown=()=>set(true);tahan.onpointerup=tahan.onpointerleave=tahan.onpointercancel=()=>set(false);tahan.onkeydown=e=>{if(e.key==='Enter')set(true)};tahan.onkeyup=()=>set(false);
+host.append(el('summary',{textContent:'✨ Beauty'}),...(host.id==='be'?[el('select',{id:'bt',onchange:sinkron})]:[]),...NB.map((t,i)=>{const n=el('input',{type:'range',min:0,max:100,oninput:()=>ubah(i,+n.value)});n.dataset.i=i;return el('label',{},t,n,el('output'))}),
+el('button',{textContent:'Reset Beauty',onclick:()=>{BP.fill(0);for(const p of shots)if(p)delete p.b;terapkan()}}),tahan)}
+function isiTarget(){const v=$('bt').value;$('bt').replaceChildren(el('option',{value:'',textContent:'Semua foto'}),...shots.map((_,i)=>el('option',{value:i,textContent:'Foto '+(i+1)})));$('bt').value=v<shots.length?v:'';sinkron()}
+sinkron();
 const ORI={covers:[...COVERS],filters:{...FILTERS},layouts:{...TEMPLATES},themes:{...THEMES},frames:null,deco:[...EMOJI]},custom={};
 const addFrame=f=>{if(f.image){const m=new Image();m.src=f.image;BINGKAI[f.name]=[null,a=>m.naturalWidth&&a.x.drawImage(m,0,0,a.W,a.H)]}else if(f.colors?.length){const c=f.colors;BINGKAI[f.name]=[a=>{grad(a,c.length>2?c.slice(0,-1):[c[0],c[0]]);PAT[f.pattern]?.(a,c.at(-1));if(f.ink)a.ink=f.ink}]}else{if(ORI.frames?.[f.name])BINGKAI[f.name]=ORI.frames[f.name];return}custom[f.name]=f};
 PFRAMES.forEach(addFrame);ORI.frames={...BINGKAI};
 let filePreset={},applied;try{filePreset=await(await fetch('cekrekmanis-config.json',{cache:'no-store'})).json()}catch{}
 const ganti=(o,n)=>{for(const k in o)delete o[k];Object.assign(o,n)};
 const pre=()=>$('pre').replaceChildren(...COVERS.map(v=>{const b=el('button',{textContent:v.name.split(' ').pop(),title:v.name,style:`background:linear-gradient(135deg,${v.c[0]},${v.c[1]},${v.c[2]})`,onclick(){st.cover=v.id;pre()}});b.setAttribute('aria-pressed',st.cover===v.id);return b}));
-$('lf').onchange=()=>st.filter=$('lf').value;
+$('lf').onchange=()=>{st.filter=$('lf').value;pilih(st.filter)};
 function applyPresets(){const J=cfg.presets??filePreset,key=JSON.stringify(J);if(key===applied)return;applied=key;
 const cov=(J.covers??[]).filter(v=>v?.id&&v.name&&v.c?.length===4);COVERS.splice(0,COVERS.length,...(cov.length?cov:ORI.covers));
 ganti(THEMES,J.themes?{'Bawaan':0,'Dark Mode Midnight':0,...J.themes}:ORI.themes);
-const fl=Object.fromEntries(Object.entries(J.filters??{}).filter(v=>v[1]?.length>=6));ganti(FILTERS,Object.keys(fl).length?fl:ORI.filters);
+const fl=Object.fromEntries(Object.entries(J.filters??{}).filter(v=>v[1]?.length>=6));ganti(FILTERS,Object.keys(fl).length?fl:ORI.filters);Object.assign(FILTERS,IOSF);
 const lay={};for(const l of J.layouts??[])if(l?.name&&l.size?.length===2&&l.slots?.length)lay[l.name]={...ORI.layouts[l.name],size:l.size,s:l.slots};
 const have=new Set(Object.values(lay).map(v=>v.s.length));for(const[k,t]of Object.entries(ORI.layouts))if(!have.has(t.s.length))lay[k]=t;ganti(TEMPLATES,lay);
 ganti(BINGKAI,J.version>=2?{}:ORI.frames);for(const f of J.frames??[])if(f?.name)addFrame(f);if(!Object.keys(BINGKAI).length)Object.assign(BINGKAI,ORI.frames);
