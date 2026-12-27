@@ -78,7 +78,7 @@ button,select,#page .card,.chip{transition:transform .28s cubic-bezier(.34,1.8,.
 </style></head><body>
 <aside id="panel" hidden></aside>
 <header id="bar"><a class="brand" href="#hero"><span id="mark"></span><b id="nav"></b></a><nav id="links"></nav><select id="theme" aria-label="Tema"></select><button class="cta" data-start></button></header>
-<div id="page"><section id="hero"><div><span id="badge" class="chip"></span><h1 id="title"></h1><p id="sub"></p><div class="row"><button class="cta big" id="start"></button><a class="ghost" id="more" href="#sec-gallery"></a></div><p id="counter"></p></div><div id="art"></div></section>
+<div id="page"><section id="hero"><div><span id="badge" class="chip"></span><h1 id="title"></h1><p id="sub"></p><div class="row"><button class="cta big" id="start"></button><a class="ghost" id="more" href="#sec-gallery"></a></div></div><div id="art"></div></section>
 <div id="marquee" aria-hidden="true"><div></div></div><section id="sec-stats" class="grid3"></section>
 <section id="sec-features"><h2></h2><div id="feat" class="bento"></div></section><section id="sec-steps"><h2></h2><div id="steps" class="grid3"></div></section>
 <section id="sec-gallery"><h2></h2><div id="themes"></div></section><section id="sec-faq"><h2></h2><div id="faq"></div></section>
@@ -122,7 +122,7 @@ sections:{stats:true,features:true,steps:true,gallery:true,faq:true},
 fonts:{heading:'Fredoka',body:'Plus Jakarta Sans'},
 colors:{bg:'#F7F7FB',card:'#FFFFFF',blush:'#E7E8FA',pink:'#4338CA',cherry:'#241B6B',ink:'#17162B',accent:'#FFB703'},
 dark:{bg:'#0D0D18',card:'#181829',blush:'#2A2A4C',pink:'#6D5DF6',cherry:'#CBC4FF',ink:'#F2F1FA',accent:'#B7791F'},
-flags:{blur:false,shots:4,countdown:3,sound:true},counter:{base:0,suffix:' '},
+flags:{blur:false,shots:4,countdown:3,sound:true},counter:{base:0,suffix:' strip sudah dibuat'},
 text:{privacy:'Foto tidak diunggah.',review:'Cek hasil fotomu',retake:'Ulangi foto ini',retakeAll:'Ulangi semua',decorate:'Lanjut hias ✨',png:'Simpan PNG',video:'Simpan Live Photo (Video)',again:'Foto lagi',slotTimers:''}};
 const COVERS=`coquette-pita|Coquette / Pita Satin 🎀|fff0f5,ffb6c1,ff69b4,6b2d44
 strawberry-milk|Strawberry Milk / Picnic 🍓|fff5f7,ffd1dc,ff4d6d,5c2a3a
@@ -225,7 +225,7 @@ for(const n of document.querySelectorAll('[data-t]'))n.textContent=cfg.text[n.da
 bind($('nav'),cfg.brand,'name');$('mark').replaceChildren(cfg.brand.logo?pic(cfg.brand.logo):cfg.brand.name.slice(0,1));$('logo').textContent=cfg.brand.name;
 bind($('badge'),cfg.brand,'badge');bind($('sub'),cfg.hero,'subtitle');bind($('more'),P,'more');bind($('foot'),cfg.brand,'footer');
 for(const b of document.querySelectorAll('#start,[data-start]'))b.textContent=cfg.hero.cta;
-$('counter').textContent=(cfg.counter.base+made())+cfg.counter.suffix;
+
 $('links').replaceChildren(...['features','steps','gallery','faq'].filter(k=>cfg.sections[k]).map(k=>el('a',{href:'#sec-'+k,textContent:P[k+'Nav']})));
 for(const[k,on]of Object.entries(cfg.sections))$('sec-'+k).hidden=!on;
 for(const k of['features','steps','gallery','faq','end'])bind($('sec-'+k).querySelector('h2'),P,k+'Title');
@@ -458,7 +458,7 @@ for(const f of file.files){try{const j=JSON.parse(await f.text());if(valid(j))ne
 if(ok.length){change(()=>cfg=next,true);alert('Berhasil dimuat: '+ok.join(', ')+'. Klik Simpan.')}}});
 panel.replaceChildren(el('h2',{textContent:'Dashboard'}),el('p',{textContent:'Klik teks bergaris putus untuk mengedit. Simpan (Ctrl+S) berlaku di perangkat ini, Terbitkan untuk semua pengunjung.'}),
 group('Logo & brand',cfg.brand),group('Hero & gambar',cfg.hero),list('Kartu fitur',cfg.features,{icon:'✨',title:'Judul',description:'Deskripsi',image:'',enabled:true}),list('Langkah',cfg.steps,{title:'Langkah',description:''}),list('Tanya jawab',cfg.faq,{q:'Pertanyaan?',a:'Jawaban.'}),list('Angka sorotan',cfg.stats,{value:'0',label:'label'}),
-group('Judul & menu',cfg.page),group('Tampil / sembunyi',cfg.sections),group('Font',cfg.fonts),group('Warna terang',cfg.colors),group('Warna gelap',cfg.dark),group('Kamera',cfg.flags),group('Counter',cfg.counter),group('Tombol studio',cfg.text),...toggles,
+group('Judul & menu',cfg.page),group('Tampil / sembunyi',cfg.sections),group('Font',cfg.fonts),group('Warna terang',cfg.colors),group('Warna gelap',cfg.dark),group('Kamera',cfg.flags),group('Tombol studio',cfg.text),...toggles,
 el('label',{},'Impor JSON (bisa pilih 2 file sekaligus) ',file),btn('Unduh cekrekmanis-config.json',()=>download(new Blob([JSON.stringify(presetsNow(),null,1)],{type:'application/json'}),'cekrekmanis-config.json')),btn('Terbitkan untuk pengunjung',()=>{simpan();download(new Blob([JSON.stringify(cfg,null,2)],{type:'application/json'}),'site-config.json')}),
 btn('Undo',()=>{if(history.length){cfg=JSON.parse(history.pop());localStorage.setItem('draft',JSON.stringify(cfg));render();build()}}),btn('Buang draf',()=>{localStorage.removeItem('draft');location.reload()}),
 btn('Reset default',()=>change(()=>cfg=structuredClone(DEF),true)),btn('Ganti PIN',()=>{localStorage.removeItem('pin');location.reload()}),btn('Keluar',()=>{Q.delete('fatur');location.search=Q}));tandai()}}
